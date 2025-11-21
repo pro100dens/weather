@@ -1,0 +1,90 @@
+﻿<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="weather.Views.TodayPage"
+    Title="Погода">
+
+    <Grid x:Name="MainGrid">
+
+        <Image x:Name="BackgroundImage"
+               Aspect="AspectFill"
+               Opacity="0.3"
+               Grid.RowSpan="2"
+               ZIndex="-1"/>
+
+        <ContentView x:Name="TodayView" IsVisible="True">
+            <ContentView.GestureRecognizers>
+                <SwipeGestureRecognizer Direction="Left" Swiped="OnSwipeLeft"/>
+            </ContentView.GestureRecognizers>
+
+            <VerticalStackLayout Spacing="15" Padding="20" VerticalOptions="FillAndExpand">
+
+                <Entry x:Name="CityEntry"
+                       Placeholder="Введите город..."
+                       PlaceholderColor="#2196F3"
+                       Text="Москва"
+                       FontSize="18"
+                       HorizontalOptions="FillAndExpand"
+                       TextColor="#2196F3"/>
+
+                <Button Text="Показать погоду"
+                        Clicked="OnShowWeatherClicked"
+                        BackgroundColor="#2196F3"
+                        TextColor="White"
+                        CornerRadius="10"
+                        HeightRequest="45"/>
+
+                <Label x:Name="DateLabel"
+                       Text="-"
+                       FontSize="20"
+                       HorizontalOptions="Center"
+                       TextColor="#2196F3"/>
+                
+                <Grid HorizontalOptions="FillAndExpand" RowDefinitions="Auto,Auto,Auto" RowSpacing="5">
+                    
+                    <Image x:Name="TodayIcon"
+                           WidthRequest="64"
+                           HeightRequest="64"
+                           Grid.Row="0"
+                           HorizontalOptions="Center"/>
+
+                    <Label x:Name="TempLabel"
+                           Text="-- °C"
+                           FontSize="48"
+                           TextColor="#2196F3"
+                           Grid.Row="1"
+                           HorizontalOptions="Center"/>
+
+                    <Label x:Name="CondLabel"
+                           Text="-"
+                           FontSize="36"
+                           TextColor="#2196F3"
+                           Grid.Row="2"
+                           HorizontalOptions="Center"
+                           LineBreakMode="WordWrap"/>
+                </Grid>
+
+            </VerticalStackLayout>
+        </ContentView>
+
+        <CollectionView x:Name="WeekView" IsVisible="False" Margin="0">
+            <CollectionView.GestureRecognizers>
+                <SwipeGestureRecognizer Direction="Right" Swiped="OnSwipeRight"/>
+            </CollectionView.GestureRecognizers>
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Border Stroke="LightGray" StrokeThickness="1" Padding="10" Margin="5" StrokeShape="RoundRectangle 5">
+                        <Grid ColumnDefinitions="2*,Auto,1*,2*" ColumnSpacing="5">
+                            <Label Text="{Binding Date}" Grid.Column="0" FontAttributes="Bold"/>
+                            <Image Source="{Binding ConditionIcon}" Grid.Column="1" WidthRequest="24" HeightRequest="24" VerticalOptions="Center"/>
+                            <Label Text="{Binding Temperature, StringFormat='{0:F1} °C'}" Grid.Column="2" HorizontalOptions="Center"/>
+                            <Label Text="{Binding Condition}" Grid.Column="3" HorizontalOptions="Start" LineBreakMode="WordWrap"/>
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+    </Grid>
+</ContentPage>

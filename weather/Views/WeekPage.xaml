@@ -1,0 +1,21 @@
+﻿<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="weather.Views.WeekPage"
+    Title="Прогноз на неделю">
+
+    <CollectionView x:Name="WeatherList" Margin="10">
+        <CollectionView.ItemTemplate>
+            <DataTemplate>
+                <Border Stroke="LightGray" StrokeThickness="1" Padding="10" Margin="5">
+                    <Grid ColumnDefinitions="2*,Auto,1*,2*" ColumnSpacing="5">
+                        <Label Text="{Binding Date}" Grid.Column="0" FontAttributes="Bold"/>
+                        <Image Source="{Binding ConditionIcon}" Grid.Column="1" WidthRequest="24" HeightRequest="24" VerticalOptions="Center"/>
+                        <Label Text="{Binding Temperature, StringFormat='{0:F1} °C'}" Grid.Column="2" HorizontalOptions="Center"/>
+                        <Label Text="{Binding Condition}" Grid.Column="3" HorizontalOptions="Start" LineBreakMode="WordWrap"/>
+                    </Grid>
+                </Border>
+            </DataTemplate>
+        </CollectionView.ItemTemplate>
+    </CollectionView>
+</ContentPage>
